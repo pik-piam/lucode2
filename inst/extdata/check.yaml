@@ -77,7 +77,9 @@ jobs:
                                                   .Platform$pkgType, R.Version()$os, R.Version()$arch))
           options(repos = c(pikpiam = 'https://pik-piam.r-universe.dev',
                             CRAN = 'https://p3m.dev/cran/__linux__/noble/latest'))
-          pak::pak("lucode2")
+          # lucode2 itself checks its version with the code of this commit, as the release may lack features used below
+          isLucode2 <- file.exists("DESCRIPTION") && read.dcf("DESCRIPTION", fields = "Package")[[1]] == "lucode2"
+          pak::pak(if (isLucode2) "local::." else "lucode2")
 
       - name: Verify validation key
         shell: Rscript {0}
