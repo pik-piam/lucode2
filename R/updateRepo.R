@@ -86,9 +86,10 @@ updateRepo <- function(path = ".", check = TRUE, forceRebuild = FALSE, clean = T
         }
 
         # add metadata such as remote url to DESCRIPTION e.g. for renv
-        remoteUrl <- sub("git@github\\.com:(.+)\\.git",
-                         "https://github.com/\\1",
-                         gert::git_remote_info(repo = repoPath)$url)
+        # normalize ssh-style urls (plain GitHub clone urls lack the .git suffix)
+        remoteUrl <- gert::git_remote_info(repo = repoPath)$url
+        remoteUrl <- sub("^(ssh://)?git@([^:/]+)[:/]", "https://\\2/", remoteUrl)
+        remoteUrl <- sub("\\.git/?$", "", remoteUrl)
         cat("Repository: ", repoUrl, "\n",
             "RemoteType: repository\n",
             "RemoteUrl: ", remoteUrl, "\n",
