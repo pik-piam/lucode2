@@ -100,7 +100,11 @@ mergestatistics <- function(dir = ".", file = NULL, renew = FALSE, quickcheck = 
   out <- out[!is.na(out$user), ]
   local_dir(cwd)
   if (!is.null(file)) {
-    saveRDS(out, file = file, version = 2)
+    # write to a temporary file first, so readers never see a partially written file
+    tmpFile <- withr::local_tempfile(pattern = paste0(basename(file), "."), fileext = ".tmp",
+                                     tmpdir = dirname(file))
+    saveRDS(out, file = tmpFile, version = 2)
+    file.rename(tmpFile, file)
   }
   return(out)
 }
