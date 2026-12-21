@@ -15,7 +15,7 @@ repos:
     -   id: mixed-line-ending
 
 -   repo: https://github.com/lorenzwalthert/precommit
-    rev: 30dfea26e4da050bf3c1dfcd044b2d72e742872c  # frozen: v0.4.3.9034
+    rev: f61bb18e016e96529768c32f77683056f039f88b  # frozen: v0.4.3.9035
     hooks:
     -   id: parsable-R
     -   id: deps-in-desc
